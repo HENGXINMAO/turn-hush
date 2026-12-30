@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Turn Hush · Agent announcement lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style><!--STYLE--></style>
+</head>
+<body>
+<header><nav aria-label="Lab">
+<div class="brand"><svg viewBox="0 0 40 38" width="38" height="38" aria-hidden="true"><path d="M4 16V22 M12 10V28 M20 4V34 M28 11V27 M36 16V22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Turn Hush</div>
+<span>Announcement lab</span>
+<a id="download" download="turn.ndjson">Export trace <span aria-hidden="true">↓</span></a>
+</nav></header>
+<main>
+<section class="top">
+<div><h1>Agent turn playback</h1>
+<p>Compare incoming events with text written to a screen reader status region.</p></div>
+<div class="actions">
+<select id="mode" aria-label="Announcement policy"><option value="2">With tool progress</option><option value="0">Essentials only</option></select>
+<button id="play" class="primary"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1L12 7L1 13Z" fill="currentColor"/></svg>Run demo</button>
+</div>
+</section>
+<section class="plot" aria-labelledby="timeline">
+<div class="plot-head"><h2 id="timeline">Event timeline</h2><span id="phase"></span></div>
+<div class="track"><span>Incoming <b id="total"></b></span><div id="raw" aria-hidden="true"></div></div>
+<div class="track"><span>Status writes <b id="writes"></b></span><div id="sent" aria-hidden="true"></div></div>
+<div class="scale" aria-hidden="true"><span>0s</span><span id="mid"></span><span id="end"></span></div>
+</section>
+<div class="split">
+<section class="panel" aria-labelledby="transcript">
+<div class="bar"><h2 id="transcript">Conversation</h2><span>Browsable text</span></div>
+<div class="conversation">
+<div class="who">You</div>
+<p>Summarize the workshop notes and prepare a draft.</p>
+<div class="who agent">Assistant</div>
+<ul id="tools" aria-label="Tool activity"></ul>
+<p id="answer"></p>
+<div id="decision" hidden>
+<strong>Simulated request · Save a draft</strong>
+<p>No file will be created. Continue the example or stop the turn.</p>
+<button id="continue">Continue demo</button>
+</div>
+</div>
+<div class="scratch">
+<label for="note">Focus test</label>
+<input type="text" id="note" placeholder="Type while the agent streams…" autocomplete="off" aria-describedby="note-hint">
+<p id="note-hint">Local only. This field stays outside the exported trace.</p>
+</div>
+</section>
+<section class="panel" aria-labelledby="history">
+<div class="bar"><h2 id="history">Status history</h2><span id="policy"></span></div>
+<ol id="messages"></ol>
+<div class="summary"><b id="suppressed"></b><p id="silence"></p></div>
+</section>
+</div>
+<section class="endings">
+<p>Try a different ending during playback.</p>
+<button id="fail" aria-disabled="true">Simulate failure</button>
+<button id="stop" aria-disabled="true">Stop turn</button>
+</section>
+<p class="fine">This lab records DOM updates. Actual announcements depend on your browser and assistive technology.</p>
+<div id="status" role="status" aria-atomic="true" class="sr"></div>
+</main>
+<script type="module"><!--CODE--></script>
+</body>
+</html>
